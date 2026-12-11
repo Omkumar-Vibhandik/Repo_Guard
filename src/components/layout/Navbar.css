@@ -1,0 +1,129 @@
+.navbar {
+  height: 82px;
+  width: 100%;
+  flex-shrink: 0;
+  background: #131314;
+  border-bottom: 1px solid #383a40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  gap: 20px;
+}
+
+.navbar-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.navbar-subtitle {
+  font-size: 12px;
+  color: #a7a8ac;
+  margin-top: 4px;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.navbar-search {
+  width: 260px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 11px;
+  background: #292b30;
+  border: 1px solid #383a40;
+  border-radius: 8px;
+  color: #a7a8ac;
+}
+
+.navbar-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12px;
+  color: #ffffff;
+}
+
+.navbar-search input::placeholder {
+  color: #85868b;
+}
+
+.search-shortcut {
+  white-space: nowrap;
+  font-size: 10px;
+  color: #a7a8ac;
+  background: #383a40;
+  border: 1px solid #484a50;
+  border-radius: 4px;
+  padding: 3px 5px;
+}
+
+.navbar-icon-button {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #bfc0c4;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.navbar-icon-button:hover {
+  background: #292b30;
+  color: #b7f52a;
+}
+
+.notification-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  background: #b7f52a;
+  border: 1px solid #191a1e;
+  border-radius: 50%;
+}
+
+.navbar-avatar {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #b7f52a;
+  color: #191a1e;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 16px;
+  }
+
+  .navbar-subtitle,
+  .search-shortcut,
+  .navbar-search {
+    display: none;
+  }
+
+  .navbar-right {
+    gap: 9px;
+  }
+}

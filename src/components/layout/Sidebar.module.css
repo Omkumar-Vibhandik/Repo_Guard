@@ -1,0 +1,167 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  width: 260px;
+  min-width: 256px;
+  min-height: 100vh;
+  background-color: var(--sidebar);
+  /* background: #19181b; */
+  color: #ffffff;
+  overflow-y: auto;
+}
+
+.sidebarNav {
+  min-width: 0;
+  overflow-x: hidden;
+}
+.guardGradientText {
+  background: linear-gradient(90deg, #00a8ff 0%, #2563eb 52%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  /* margin-left: 1.25rem; */
+}
+
+.GradientTextSidebar {
+  background: linear-gradient(90deg, #00a8ff 0%, #2563eb 52%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  margin-left: 8px;
+}
+
+/* ==============================
+   SIDEBAR ANIMATIONS
+================================ */
+
+.sidebarLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 9px;
+  color: #c2c3c7;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.sidebarLink:hover {
+  background-color: #292b30;
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+.sidebarLink:active {
+  transform: scale(0.97);
+}
+
+.sidebarLink.active {
+  background-color: var(--primary);
+  color: #191a1e;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(183, 245, 42, 0.12);
+}
+
+.sidebarLink.active:hover {
+  background-color: #c8ff48;
+  color: #191a1e;
+  transform: translateX(3px);
+}
+
+.sidebarLink svg {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.sidebarLink:hover svg {
+  transform: scale(1.12);
+}
+
+.sidebarLink.active svg {
+  color: #191a1e;
+}
+
+/* Keyboard accessibility */
+.sidebarLink:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   SIDEBAR PROFILE
+================================ */
+.profileSection {
+  padding: 0.4rem;
+  border-top: 1px solid #333438;
+}
+
+.profileCard {
+  transition: background-color 0.25s ease;
+}
+
+.profileCard:hover {
+  background-color: #292b30;
+}
+
+/* ==============================
+   GENERAL BUTTON EFFECTS
+================================ */
+
+.interactiveButton {
+  transition: all 0.2s ease;
+  margin-right: 0.5rem;
+}
+
+.interactiveButton:hover {
+  filter: brightness(1.08);
+}
+
+.interactiveButton:active {
+  transform: scale(0.96);
+}
+
+/* ==============================
+   PAGE TRANSITION
+================================ */
+
+.page-content {
+  animation: pageFade 0.35s ease;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================
+   RESPONSIVE SIDEBAR
+================================ */
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 220px;
+  }
+}
