@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Search, FolderGit2, ExternalLink, Check } from "lucide-react";
+import { useRepository } from "../../context/RepositoryContext.jsx";
 
 import "./RepositoryTable.css";
 
@@ -49,15 +50,40 @@ const repositories = [
     updated: "3 weeks ago",
     health: "Healthy",
   },
+  {
+    id: 5,
+    name: "weather-app",
+    description: "Weather forecasting application",
+    visibility: "Public",
+    language: "JavaScript",
+    updated: "3 weeks ago",
+    health: "Healthy",
+    archived: true,
+  },
 ];
 
 function RepositoryTable() {
+  const [activeFilter, setActiveFilter] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedRepository, setSelectedRepository] = useState(null);
+  const { selectedRepository, setSelectedRepository } = useRepository();
 
-  const filteredRepositories = repositories.filter((repo) =>
-    repo.name.toLowerCase().includes(searchTerm.toLowerCase()),
-  );
+  const filteredRepositories = repositories.filter((repo) => {
+    const matchesSearch = repo.name
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
+
+    const matchesFilter =
+      activeFilter === "All" ||
+      (activeFilter === "Public" &&
+        repo.visibility === "Public" &&
+        !repo.archived) ||
+      (activeFilter === "Private" &&
+        repo.visibility === "Private" &&
+        !repo.archived) ||
+      (activeFilter === "Archived" && repo.archived);
+
+    return matchesSearch && matchesFilter;
+  });
 
   return (
     <div className="repository-table-container">
@@ -66,6 +92,19 @@ function RepositoryTable() {
         <div>
           <h3>All Repositories</h3>
           <p>View and manage your GitHub projects</p>
+          <div className="repository-filters">
+            {["All", "Public", "Private", "Archived"].map((filter) => (
+              <button
+                key={filter}
+                className={`repository-filter-btn ${
+                  activeFilter === filter ? "active" : ""
+                }`}
+                onClick={() => setActiveFilter(filter)}
+              >
+                {filter}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="repository-search">
@@ -144,11 +183,19 @@ function RepositoryTable() {
                 <td>
                   <button
                     className={`select-repository-btn ${
-                      selectedRepository === repo.id ? "selected" : ""
+                      selectedRepository?.id === repo.id ? "selected" : ""
                     }`}
-                    onClick={() => setSelectedRepository(repo.id)}
+                    onClick={() =>
+                      setSelectedRepository({
+                        id: repo.id,
+                        owner: "demo-user",
+                        name: repo.name,
+                        fullName: `demo-user/${repo.name}`,
+                        visibility: repo.visibility,
+                      })
+                    }
                   >
-                    {selectedRepository === repo.id ? (
+                    {selectedRepository?.id === repo.id ? (
                       <>
                         <Check size={14} />
                         Selected
@@ -176,10 +223,7 @@ function RepositoryTable() {
       {selectedRepository && (
         <div className="selected-repository-message">
           <Check size={16} />
-          Repository selected:{" "}
-          <strong>
-            {repositories.find((repo) => repo.id === selectedRepository)?.name}
-          </strong>
+          Repository selected: <strong>{selectedRepository.name}</strong>
         </div>
       )}
     </div>

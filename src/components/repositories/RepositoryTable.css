@@ -62,6 +62,38 @@
   color: #85868b;
 }
 
+.repository-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.repository-filter-btn {
+  padding: 7px 12px;
+  border: 1px solid #383a40;
+  border-radius: 6px;
+  background: #191a1e;
+  color: #a7a8ac;
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.repository-filter-btn:hover {
+  border-color: #b7f52a;
+  color: #b7f52a;
+}
+
+.repository-filter-btn.active {
+  background: #b7f52a;
+  border-color: #b7f52a;
+  color: #191a1e;
+  font-weight: 700;
+}
+
 /* Table */
 
 .repository-table-wrapper {

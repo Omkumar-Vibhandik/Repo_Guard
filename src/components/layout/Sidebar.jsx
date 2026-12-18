@@ -61,10 +61,9 @@ function Sidebar() {
       {/* Logo Section */}
       <div className="h-20 flex items-center px-6 gap-3 border-b border-[#333438]">
         <div className=" w-14 h-full flex items-center justify-center">
-          \
           <img
             className="w-15 h-full object-contain "
-            src="/src/assets/logo .png"
+            src="/src/assets/logo2.png"
             alt="Logo"
           />
           {/* <ShieldCheck size={23} color="#191A1E" /> */}
@@ -72,7 +71,7 @@ function Sidebar() {
 
         <div>
           <h1 className="text-[20px] font-bold tracking-tight text-white">
-            Repo <span className={styles.guardGradientText}>Guard</span>
+            Repo<span className={styles.guardGradientText}>Guard</span>
           </h1>
 
           <p className="text-[9px] tracking-[1.5px] text-gray-400">
@@ -118,10 +117,10 @@ function Sidebar() {
 
       {/* Profile Section */}
       <div className={` ${styles.profileSection}`}>
-        <div
+        {/* <div
           className={`${styles.profileCard} flex items-center gap-3 p-2 rounded-xl cursor-pointer`}
-        >
-          <div className="w-8 h-8 bg-[#44464B] rounded-full flex items-center justify-center ml-5">
+        > */}
+        {/* <div className="w-8 h-8 bg-[#44464B] rounded-full flex items-center justify-center ml-5">
             <span className="text-white font-semibold">D</span>
           </div>
 
@@ -129,16 +128,16 @@ function Sidebar() {
             <p className="text-sm font-semibold text-white">Developer</p>
 
             <p className="text-xs text-gray-400">GitHub Account</p>
-          </div>
+          </div> */}
 
-          <button
+        {/* <button
             type="button"
             aria-label="Log out"
             className={`${styles.interactiveButton} mr-2 p-2 rounded-lg hover:bg-[#3A3C42]`}
           >
             <LogOut size={17} className="text-gray-400" />
-          </button>
-        </div>
+          </button> */}
+        {/* </div> */}
       </div>
     </aside>
   );
